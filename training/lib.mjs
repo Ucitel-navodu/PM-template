@@ -124,7 +124,7 @@ export async function click(page, locator, opts = {}) {
 
 export async function type(page, locator, text, { delay = 55, clear = false } = {}) {
   await click(page, locator)
-  if (clear) await locator.fill('')
+  if (clear) await page.keyboard.press('Control+A') // typing replaces the selection (fill('') can bounce back)
   await page.keyboard.type(text, { delay })
 }
 

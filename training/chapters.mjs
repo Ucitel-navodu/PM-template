@@ -26,7 +26,12 @@ const glide = async (p, dy, ms = 1200) => {
 }
 const row = (p, i) => p.locator('tr[data-task-no]').nth(i)
 /** Task row by its name (the visible value of the name field). */
-const taskRow = (p, name) => p.locator('tr[data-task-no]').filter({ has: p.locator(`input[value="${name}"]`) }).first()
+const byValue = async (p, scope, value) => {
+  const tag = `v${Math.random().toString(36).slice(2, 8)}`
+  await p.locator(scope).evaluateAll((els, [v, t]) => els.find((e) => e.value === v)?.setAttribute('data-pick', t), [value, tag])
+  return p.locator(`[data-pick="${tag}"]`)
+}
+const taskRow = async (p, name) => (await byValue(p, 'tr[data-task-no] input', name)).locator('xpath=ancestor::tr[1]')
 /** Cell of a task row under the column header `col` (columns can be reordered). */
 const cell = async (p, r, col) => r.locator('td').nth(await p.locator('thead th[data-col]').evaluateAll((ths, c) => ths.findIndex((t) => t.dataset.col === c), col))
 /** Choose an option of a <select> (by value or by a part of its text) with the pointer on it. */
@@ -51,7 +56,7 @@ async function reportSlides(p) {
   const pdf = join(dir, 'report.pdf')
   const pages = Number(/Pages:\s+(\d+)/.exec(execFileSync('pdfinfo', [pdf], { encoding: 'utf8' }))[1])
   let risk = 2
-  for (let i = 1; i <= pages; i++) if (execFileSync('pdftotext', ['-f', `${i}`, '-l', `${i}`, pdf, '-'], { encoding: 'utf8' }).includes('mapa a registr')) { risk = i; break }
+  for (let i = 1; i <= pages; i++) if (execFileSync('pdftotext', ['-f', `${i}`, '-l', `${i}`, pdf, '-'], { encoding: 'utf8' }).includes('Registr rizik a issues')) { risk = i; break }
   slides = [1, risk].map((pg) => {
     execFileSync('pdftoppm', ['-r', '110', '-png', '-f', `${pg}`, '-l', `${pg}`, '-singlefile', pdf, join(dir, `s${pg}`)])
     return `data:image/png;base64,${readFileSync(join(dir, `s${pg}.png`)).toString('base64')}`
@@ -199,7 +204,7 @@ export const CHAPTERS = [
       },
       {
         say: 'Pořadí změníte přetažením za úchyt vlevo. Barevná čára ukazuje, kam úkol dopadne.',
-        act: async (p) => drag(p, row(p, 5).locator('[data-drag-handle]'), row(p, 3), { dy: 0.2, ms: 1400 }),
+        act: async (p) => drag(p, (await taskRow(p, NEW_TASK)).locator('[data-drag-handle]'), row(p, 2), { dy: 0.2, ms: 1400 }),
       },
       {
         say: 'Přetáhnout jde i záhlaví sloupců. Které sloupce vidíte, nastavíte v menu Sloupce.',
@@ -225,7 +230,7 @@ export const CHAPTERS = [
       {
         say: 'Termíny umí aplikace počítat sama. U automaticky plánovaného úkolu zadáte dobu trvání a předchůdce a termíny se dopočítají podle pracovního kalendáře.',
         act: async (p) => {
-          const r = taskRow(p, NEW_TASK)
+          const r = await taskRow(p, NEW_TASK)
           await spot(p, r, 2)
           await pick(p, (await cell(p, r, 'mode')).locator('select'), 'auto')
           await type(p, (await cell(p, r, 'duration')).locator('input'), '5', { clear: true })
@@ -454,7 +459,7 @@ export const CHAPTERS = [
       {
         say: 'Nahoře zvolíte období reportu. Tlačítkem Znovu předvyplnit z dat se texty načtou za nové období.',
         act: async (p) => {
-          const from = p.getByLabel('Od')
+          const from = p.getByLabel('Od', { exact: true })
           await spot(p, from, 4)
           await moveTo(p, from)
           await from.fill('2026-11-01')
@@ -623,7 +628,7 @@ export const CHAPTERS = [
       {
         say: 'Stav přejmenujete přímo v poli s názvem. Změna se projeví ve všech úkolech.',
         act: async (p) => {
-          const f = p.locator('input[value="Not started"]').first()
+          const f = await byValue(p, 'input', 'Not started')
           await spot(p, f, 4)
           await type(p, f, 'Nezahájeno', { clear: true })
           await spot(p, null)
