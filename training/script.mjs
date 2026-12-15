@@ -8,7 +8,7 @@ mkdirSync(out, { recursive: true })
 const md = [
   '# Project Manager – školicí videa: scénář komentáře',
   '',
-  'Sedm krátkých kapitol. Hlas: Jarvis (ElevenLabs), titulky jsou vypálené ve videu a zvlášť jako .srt.',
+  'Sedm krátkých kapitol. Hlas: Jarvis (ElevenLabs), české titulky jsou zvlášť jako .srt (nejsou vypálené v obraze).',
   '',
   ...CHAPTERS.flatMap((c) => [`## ${c.no}. ${c.title}`, '', ...c.steps.map((s) => `${s.cap ?? s.say}\n`), '']),
 ].join('\n')

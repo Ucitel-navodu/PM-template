@@ -1,5 +1,5 @@
 // Training videos: narration (ElevenLabs, Jarvis' voice) + a scripted recording of the app in the
-// same rhythm + brand title / end cards + Czech captions (a switchable track and .srt).
+// same rhythm + brand title / end cards; Czech captions as .srt files (not burned in).
 // Usage: npx vite-node training/video.mjs [chapter-id ...] [--dry]   (--dry: no speech, estimated timing)
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -142,13 +142,13 @@ async function recordChapter(ch) {
     const mix = `${voiced.map((_, i) => `[a${i}]`).join('')}amix=inputs=${voiced.length}:normalize=0:dropout_transition=0,apad,atrim=0:${total.toFixed(2)},loudnorm=I=-16:TP=-1.5:LRA=11[out]`
     execFileSync('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', `${delays};${mix}`, '-map', '[out]', '-c:a', 'aac', '-b:a', '160k', audio])
   }
-  // 5) final video: trimmed to the first step, voice, Czech captions as a separate track (off by
-  // default, the player turns them on) - nothing is burned into the picture
+  // 5) final video: trimmed to the first step, with the voice. No captions in the picture or in the
+  // file (an MP4 caption track is always flagged default, so some players would show it right away):
+  // the captions are the .srt next to the video.
   execFileSync('ffmpeg', [
-    '-y', '-v', 'error', '-ss', offset.toFixed(3), '-i', raw, ...(voiced.length ? ['-i', audio] : []), '-i', `${base}.srt`,
+    '-y', '-v', 'error', '-ss', offset.toFixed(3), '-i', raw, ...(voiced.length ? ['-i', audio] : []),
     '-t', total.toFixed(2), '-vf', 'fps=30,scale=1920:1080:flags=lanczos',
-    '-map', '0:v', ...(voiced.length ? ['-map', '1:a', '-c:a', 'copy'] : []), '-map', `${voiced.length ? 2 : 1}:s`,
-    '-c:s', 'mov_text', '-metadata:s:s:0', 'language=cze', '-metadata:s:s:0', 'title=Čeština', '-disposition:s:0', '0',
+    '-map', '0:v', ...(voiced.length ? ['-map', '1:a', '-c:a', 'copy'] : []),
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', `${base}.mp4`,
   ])
   console.log(`  ${base}.mp4  ${total.toFixed(1)} s, ${timeline.length} steps`)

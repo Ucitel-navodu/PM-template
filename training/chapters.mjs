@@ -639,7 +639,7 @@ export const CHAPTERS = [
         act: async (p) => {
           await click(p, p.locator('[data-icon-picker]').first())
           await p.waitForTimeout(2800)
-          await esc(p)
+          await click(p, p.locator('[data-icon-picker]').first()) // toggles the picker closed, settings stay open
         },
       },
       {
