@@ -1,7 +1,10 @@
 // Scripts of the training videos. Each step: `say` = what Jarvis' voice reads (numbers and
 // abbreviations written out so the Czech voice reads them right), `cap` = the caption when it
 // differs from the spoken text, `act` = what happens in the app meanwhile, `end` = closing card.
-import { click, closeDialog, drag, moveTo, spot, type } from './lib.mjs'
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, readFileSync, rmSync } from 'node:fs'
+import { join } from 'node:path'
+import { CACHE, click, closeDialog, drag, moveTo, spot, type } from './lib.mjs'
 
 const navBtn = (p, name) => p.locator('nav button', { hasText: name }).first()
 const nav = async (p, name) => {
@@ -22,6 +25,52 @@ const glide = async (p, dy, ms = 1200) => {
   }
 }
 const row = (p, i) => p.locator('tr[data-task-no]').nth(i)
+/** Task row by its name (the visible value of the name field). */
+const taskRow = (p, name) => p.locator('tr[data-task-no]').filter({ has: p.locator(`input[value="${name}"]`) }).first()
+/** Cell of a task row under the column header `col` (columns can be reordered). */
+const cell = async (p, r, col) => r.locator('td').nth(await p.locator('thead th[data-col]').evaluateAll((ths, c) => ths.findIndex((t) => t.dataset.col === c), col))
+/** Choose an option of a <select> (by value or by a part of its text) with the pointer on it. */
+const pick = async (p, sel, want) => {
+  await moveTo(p, sel)
+  const value = await sel.evaluate((e, w) => [...e.options].find((o) => o.value === w || o.text.includes(w))?.value, want)
+  await sel.selectOption(value)
+  await p.waitForTimeout(500)
+}
+const NEW_TASK = 'Školení uživatelů skladu'
+
+// The status report deck the app downloads, as pictures (title slide + risk slide) for chapter 5.
+let slides = []
+async function reportSlides(p) {
+  const dir = join(CACHE, 'report-pptx')
+  rmSync(dir, { recursive: true, force: true })
+  mkdirSync(dir, { recursive: true })
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: /Stáhnout PPTX/ }).click()])
+  const deck = join(dir, 'report.pptx')
+  await dl.saveAs(deck)
+  execFileSync('soffice', ['--headless', '--convert-to', 'pdf', '--outdir', dir, deck], { timeout: 180000, stdio: 'ignore' })
+  const pdf = join(dir, 'report.pdf')
+  const pages = Number(/Pages:\s+(\d+)/.exec(execFileSync('pdfinfo', [pdf], { encoding: 'utf8' }))[1])
+  let risk = 2
+  for (let i = 1; i <= pages; i++) if (execFileSync('pdftotext', ['-f', `${i}`, '-l', `${i}`, pdf, '-'], { encoding: 'utf8' }).includes('mapa a registr')) { risk = i; break }
+  slides = [1, risk].map((pg) => {
+    execFileSync('pdftoppm', ['-r', '110', '-png', '-f', `${pg}`, '-l', `${pg}`, '-singlefile', pdf, join(dir, `s${pg}`)])
+    return `data:image/png;base64,${readFileSync(join(dir, `s${pg}.png`)).toString('base64')}`
+  })
+}
+const showSlides = (p) =>
+  p.evaluate((imgs) => {
+    const o = document.createElement('div')
+    o.id = '__slides'
+    Object.assign(o.style, { position: 'fixed', inset: '0', zIndex: 2147483600, background: 'rgba(43,48,53,.88)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '28px', padding: '40px', opacity: '0', transition: 'opacity .5s' })
+    for (const src of imgs) {
+      const i = document.createElement('img')
+      i.src = src
+      Object.assign(i.style, { width: '46%', borderRadius: '6px', boxShadow: '0 12px 40px rgba(0,0,0,.45)' })
+      o.appendChild(i)
+    }
+    document.body.appendChild(o)
+    requestAnimationFrame(() => (o.style.opacity = '1'))
+  }, slides)
 
 export const CHAPTERS = [
   {
@@ -176,8 +225,24 @@ export const CHAPTERS = [
       {
         say: 'Termíny umí aplikace počítat sama. U automaticky plánovaného úkolu zadáte dobu trvání a předchůdce a termíny se dopočítají podle pracovního kalendáře.',
         act: async (p) => {
-          await spot(p, p.locator('thead th[data-col=predecessors]'), 4)
-          await moveTo(p, p.locator('thead th[data-col=predecessors]'))
+          const r = taskRow(p, NEW_TASK)
+          await spot(p, r, 2)
+          await pick(p, (await cell(p, r, 'mode')).locator('select'), 'auto')
+          await type(p, (await cell(p, r, 'duration')).locator('input'), '5', { clear: true })
+          await p.keyboard.press('Tab')
+          await type(p, (await cell(p, r, 'predecessors')).locator('input'), '3', { clear: true })
+          await p.keyboard.press('Tab')
+          await p.waitForTimeout(600)
+          await spot(p, await cell(p, r, 'finish'), 4)
+        },
+      },
+      {
+        say: 'Filtr Jen kritická cesta ukáže úkoly, které určují konec projektu. Ty hlídejte nejvíc.',
+        act: async (p) => {
+          await spot(p, null)
+          await click(p, p.getByLabel('Jen kritická cesta'))
+          await p.waitForTimeout(2600)
+          await click(p, p.getByLabel('Jen kritická cesta'))
         },
       },
       {
@@ -185,7 +250,14 @@ export const CHAPTERS = [
         act: async (p) => {
           await spot(p, null)
           await click(p, p.getByRole('button', { name: 'Baseline…' }))
-          await p.waitForTimeout(2600)
+        },
+      },
+      {
+        say: 'Baseline pojmenujte, třeba podle schválení na řídicím výboru, a uložte. Hlavní baseline je ta, proti které se měří zpoždění.',
+        act: async (p) => {
+          await type(p, p.getByLabel('Název baseline'), 'Schváleno řídicím výborem', { clear: true })
+          await click(p, p.getByRole('button', { name: 'Uložit aktuální plán jako baseline' }))
+          await p.waitForTimeout(2200)
           await esc(p)
         },
       },
@@ -217,11 +289,28 @@ export const CHAPTERS = [
         act: async (p) => click(p, p.getByRole('button', { name: 'Dnes', exact: true })),
       },
       {
+        say: 'Tmavé pruhy jsou souhrnné úkoly, tedy fáze projektu. Kosočtverce jsou milníky.',
+        act: async (p) => {
+          await spot(p, p.getByTestId('gantt'), 4)
+          await p.mouse.move(700, 500, { steps: 20 })
+          await glide(p, 400, 2000)
+        },
+      },
+      {
         say: 'Kanban řadí úkoly podle stavu. Kartu přetáhnete do jiného sloupce a stav se změní i v tabulce úkolů.',
         act: async (p) => {
           await nav(p, 'Kanban')
           const from = p.locator('section[data-status]').nth(0).locator('[data-task-no]').first()
           await drag(p, from, p.locator('section[data-status]').nth(1), { dy: 0.3, ms: 1500 })
+        },
+      },
+      {
+        say: 'Filtrem nahoře zobrazíte jen jednu fázi nebo jen úkoly jednoho vlastníka.',
+        act: async (p) => {
+          const f = p.locator('main select').first()
+          await pick(p, f, await f.evaluate((e) => e.options[2].value))
+          await p.waitForTimeout(1800)
+          await pick(p, f, '')
         },
       },
       {
@@ -236,6 +325,18 @@ export const CHAPTERS = [
         act: async (p) => {
           await spot(p, null)
           await glide(p, 300)
+        },
+      },
+      {
+        say: 'Když dodavatel vystaví fakturu, změňte stav platby na fakturováno a po úhradě na zaplaceno.',
+        cap: 'Když dodavatel vystaví fakturu, změňte stav platby na Invoiced a po úhradě na Paid.',
+        act: async (p) => {
+          await p.evaluate(() => scrollTo(0, 0))
+          const st = p.locator('main tbody tr').nth(1).locator('select').filter({ hasText: 'Invoiced' })
+          await spot(p, p.locator('main tbody tr').nth(1), 2)
+          await pick(p, st, 'Invoiced')
+          await p.waitForTimeout(1000)
+          await pick(p, st, 'Paid')
         },
       },
       { say: 'Tolik k plánu. Příště nás čekají peníze, rizika a změny.', end: 'Gantt, Kanban a milníky' },
@@ -265,6 +366,16 @@ export const CHAPTERS = [
         },
       },
       {
+        say: 'U každé položky vidíte plán, závazek, skutečnost a forecast. Odchylka ukáže, kde hrozí přečerpání.',
+        act: async (p) => {
+          await spot(p, p.locator('main thead').first(), 2)
+          await p.mouse.move(800, 450, { steps: 20 })
+          await p.locator('main table').first().evaluate((t) => t.closest('.overflow-x-auto, .overflow-auto')?.scrollBy({ left: 600, behavior: 'smooth' }))
+          await p.waitForTimeout(1800)
+          await p.locator('main table').first().evaluate((t) => t.closest('.overflow-x-auto, .overflow-auto')?.scrollBy({ left: -600, behavior: 'smooth' }))
+        },
+      },
+      {
         say: 'Záložka rejd drží rizika, předpoklady, issues a závislosti.',
         cap: 'Záložka RAID drží rizika, předpoklady, issues a závislosti.',
         act: async (p) => nav(p, 'RAID'),
@@ -283,16 +394,49 @@ export const CHAPTERS = [
         say: 'Nové riziko přidáte tlačítkem Přidat. Vyplňte vlastníka, opatření a termín.',
         act: async (p) => {
           await spot(p, null)
-          await moveTo(p, p.getByRole('button', { name: '+ Přidat' }).first())
+          await click(p, p.getByRole('button', { name: '+ Přidat' }).first())
+          await p.waitForTimeout(500)
+        },
+      },
+      {
+        say: 'Napište název a nastavte pravděpodobnost a dopad. Skóre a místo v mapě rizik se spočítají samy.',
+        act: async (p) => {
+          const r = p.locator('tr[data-raid-id]').last()
+          await spot(p, r, 2)
+          await type(p, r.locator('td').nth(2).locator('input'), 'Nedostatek klíčových uživatelů na testy')
+          await pick(p, r.locator('td').nth(5).locator('select'), 'High')
+          await pick(p, r.locator('td').nth(6).locator('select'), 'High')
+          await moveTo(p, r.locator('td').nth(7))
+        },
+      },
+      {
+        say: 'Pak zvolte strategii, třeba zmírnění, a popište opatření.',
+        act: async (p) => {
+          const r = p.locator('tr[data-raid-id]').last()
+          await pick(p, r.locator('td').nth(8).locator('select'), 'Mitigate')
+          await type(p, r.locator('td').nth(9).locator('input'), 'Rezervovat klíčové uživatele u vedoucích skladu')
+          await spot(p, null)
         },
       },
       {
         say: 'Na záložce Změny evidujete žádosti o změnu rozsahu, termínu nebo rozpočtu. Zapíšete dopad, a když změnu schválíte, aplikace nabídne uložit novou baseline.',
         act: async (p) => {
           await nav(p, 'Změny')
-          const r = p.locator('tr[data-cr-id]').first()
+          await click(p, p.getByRole('button', { name: '+ Nový change request' }))
+          const r = p.locator('tr[data-cr-id]').last()
           await spot(p, r, 2)
-          await moveTo(p, p.getByRole('button', { name: 'Schválit' }).first())
+          await type(p, r.locator('td').nth(1).locator('input'), 'Čtečky RFID na příjmu')
+          await type(p, r.locator('td').nth(6).locator('input'), '10', { clear: true })
+          await type(p, r.locator('td').nth(7).locator('input'), '250000', { clear: true })
+        },
+      },
+      {
+        say: 'Po rozhodnutí řídicího výboru klikněte na Schválit. Aplikace se zeptá, jestli uložit novou baseline a zapsat rozhodnutí do logu rizik.',
+        act: async (p) => {
+          const r = p.locator('tr[data-cr-id]').last()
+          await click(p, r.getByRole('button', { name: 'Schválit' }))
+          await p.waitForTimeout(600)
+          await spot(p, p.locator('main .grid').first(), 4)
         },
       },
       { say: 'Projekt máme zmapovaný. V další kapitole z něj připravíme report.', end: 'Rozpočet, rizika a změny' },
@@ -301,11 +445,35 @@ export const CHAPTERS = [
   {
     no: 5,
     id: 'report',
+    prepare: reportSlides,
     title: 'Report, PDF a PowerPoint',
     next: 'Sdílení, SharePoint a oko',
     start: 'report',
     steps: [
       { say: 'V páté kapitole připravíme status report pro vedení, v PDF i v PowerPointu.' },
+      {
+        say: 'Nahoře zvolíte období reportu. Tlačítkem Znovu předvyplnit z dat se texty načtou za nové období.',
+        act: async (p) => {
+          const from = p.getByLabel('Od')
+          await spot(p, from, 4)
+          await moveTo(p, from)
+          await from.fill('2026-11-01')
+          await p.waitForTimeout(600)
+          await spot(p, null)
+          await click(p, p.getByRole('button', { name: /Znovu předvyplnit/ }))
+        },
+      },
+      {
+        say: 'Do shrnutí dopište, co má vedení vědět. Třeba že je vybraný dodavatel a implementace začne v lednu.',
+        act: async (p) => {
+          const t = p.getByLabel('Shrnutí')
+          await spot(p, t, 4)
+          await click(p, t)
+          await p.keyboard.press('Control+End')
+          await p.keyboard.type(' Dodavatel je vybrán, implementace začne v lednu.', { delay: 45 })
+          await spot(p, null)
+        },
+      },
       {
         say: 'Report se předvyplní z dat projektu za zvolené období: zdraví, postup, milníky, rozpočet i rizika. Texty, třeba shrnutí nebo další kroky, upravíte přímo na stránce.',
         act: async (p) => {
@@ -332,6 +500,18 @@ export const CHAPTERS = [
         say: 'Stáhnout pé pé té iks vytvoří prezentaci ve firemní šabloně ORLEN Unipetrol, připravenou k odeslání.',
         cap: 'Stáhnout PPTX vytvoří prezentaci ve firemní šabloně ORLEN Unipetrol, připravenou k odeslání.',
         act: async (p) => click(p, p.getByRole('button', { name: 'Stáhnout PPTX' })),
+      },
+      {
+        say: 'Takhle vypadá stažená prezentace: titulní slide a slide s mapou a registrem rizik.',
+        act: async (p) => showSlides(p),
+        hold: 1.5,
+      },
+      {
+        say: 'Prezentaci můžete v PowerPointu dál upravit, všechny texty a tabulky jsou editovatelné.',
+        act: async (p) => {
+          await p.waitForTimeout(2500)
+          await p.evaluate(() => document.getElementById('__slides')?.remove())
+        },
       },
       {
         say: 'Uložit do historie si report schová. Později se k němu vrátíte a porovnáte ho s minulým.',
@@ -389,6 +569,16 @@ export const CHAPTERS = [
         },
       },
       {
+        say: 'Na dashboardu se místo částek ukážou jen tečky.',
+        act: async (p) => {
+          await spot(p, null)
+          await p.mouse.move(800, 500, { steps: 15 })
+          await glide(p, 700, 1500)
+          await p.waitForTimeout(1200)
+          await glide(p, -700, 1200)
+        },
+      },
+      {
         say: 'Po schůzce oko zase vypněte.',
         act: async (p) => {
           await spot(p, null)
@@ -418,8 +608,26 @@ export const CHAPTERS = [
         act: async (p) => click(p, p.getByRole('button', { name: 'Nastavení' }).first()),
       },
       {
+        say: 'Hledáním rychle najdete správný panel. Stačí napsat třeba kalendář.',
+        act: async (p) => {
+          const q = p.getByPlaceholder(/Hledat/).last()
+          await type(p, q, 'kalend')
+          await p.waitForTimeout(1500)
+          await q.fill('')
+        },
+      },
+      {
         say: 'Fáze, oblasti a stavy si pojmenujete podle svého projektu.',
         act: async (p) => click(p, p.locator('[data-settings-nav=statuses]')),
+      },
+      {
+        say: 'Stav přejmenujete přímo v poli s názvem. Změna se projeví ve všech úkolech.',
+        act: async (p) => {
+          const f = p.locator('input[value="Not started"]').first()
+          await spot(p, f, 4)
+          await type(p, f, 'Nezahájeno', { clear: true })
+          await spot(p, null)
+        },
       },
       {
         say: 'Každý stav může mít vlastní ikonu. Ikony jsou rozdělené do skupin, třeba průběh, čekání nebo kontrola.',
@@ -445,9 +653,13 @@ export const CHAPTERS = [
       },
       {
         say: 'Otazník otevře nápovědu s návody a častými dotazy.',
+        act: async (p) => click(p, p.getByRole('button', { name: 'Nápověda' }).first()),
+      },
+      {
+        say: 'Najdete v ní i postup pro SharePoint a ukládání do sítě.',
         act: async (p) => {
-          await click(p, p.getByRole('button', { name: 'Nápověda' }).first())
-          await p.waitForTimeout(2500)
+          await p.mouse.move(700, 450, { steps: 15 })
+          await glide(p, 900, 2500)
           await esc(p)
         },
       },

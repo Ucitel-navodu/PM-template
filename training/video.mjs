@@ -1,8 +1,8 @@
 // Training videos: narration (ElevenLabs, Jarvis' voice) + a scripted recording of the app in the
-// same rhythm + brand title / end cards + Czech captions (burned in and as .srt).
+// same rhythm + brand title / end cards + Czech captions (a switchable track and .srt).
 // Usage: npx vite-node training/video.mjs [chapter-id ...] [--dry]   (--dry: no speech, estimated timing)
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { CACHE, ROOT, demoContext, installCursor, loadDemo, speech } from './lib.mjs'
 import { CHAPTERS } from './chapters.mjs'
@@ -97,6 +97,7 @@ async function recordChapter(ch) {
   page.on('pageerror', (e) => console.log('  page error:', e.message))
   await installCursor(page)
   await loadDemo(page, { keepLinked: ch.linked !== false, page: ch.start ?? 'dashboard' })
+  if (ch.prepare) await ch.prepare(page) // before the first step: cut from the video
   await card(page, { kicker: `Kapitola ${ch.no} z 7`, title: ch.title, sub: 'Project Manager – školení pro projektové manažery' })
   await page.waitForTimeout(400)
   const t0 = Date.now()
@@ -141,13 +142,13 @@ async function recordChapter(ch) {
     const mix = `${voiced.map((_, i) => `[a${i}]`).join('')}amix=inputs=${voiced.length}:normalize=0:dropout_transition=0,apad,atrim=0:${total.toFixed(2)},loudnorm=I=-16:TP=-1.5:LRA=11[out]`
     execFileSync('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', `${delays};${mix}`, '-map', '[out]', '-c:a', 'aac', '-b:a', '160k', audio])
   }
-  // 5) final video: trimmed to the first step, captions burned in, voice
-  const style = "FontName=DejaVu Sans,FontSize=10,PrimaryColour=&H00FFFFFF,OutlineColour=&H40302B2B,BorderStyle=3,Outline=6,Shadow=0,MarginV=22,Alignment=2"
-  const srt = `${base}.srt`.replace(/([:\\',])/g, '\\$1')
+  // 5) final video: trimmed to the first step, voice, Czech captions as a separate track (off by
+  // default, the player turns them on) - nothing is burned into the picture
   execFileSync('ffmpeg', [
-    '-y', '-v', 'error', '-ss', offset.toFixed(3), '-i', raw, ...(voiced.length ? ['-i', audio] : []),
-    '-t', total.toFixed(2), '-vf', `fps=30,scale=1920:1080:flags=lanczos,subtitles='${srt}':force_style='${style}'`,
-    '-map', '0:v', ...(voiced.length ? ['-map', '1:a', '-c:a', 'copy'] : []),
+    '-y', '-v', 'error', '-ss', offset.toFixed(3), '-i', raw, ...(voiced.length ? ['-i', audio] : []), '-i', `${base}.srt`,
+    '-t', total.toFixed(2), '-vf', 'fps=30,scale=1920:1080:flags=lanczos',
+    '-map', '0:v', ...(voiced.length ? ['-map', '1:a', '-c:a', 'copy'] : []), '-map', `${voiced.length ? 2 : 1}:s`,
+    '-c:s', 'mov_text', '-metadata:s:s:0', 'language=cze', '-metadata:s:s:0', 'title=Čeština', '-disposition:s:0', '0',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', `${base}.mp4`,
   ])
   console.log(`  ${base}.mp4  ${total.toFixed(1)} s, ${timeline.length} steps`)
@@ -156,4 +157,3 @@ async function recordChapter(ch) {
 
 for (const ch of CHAPTERS.filter((c) => !only.length || only.includes(c.id))) await recordChapter(ch)
 for (const f of readdirSync(CACHE)) if (f.startsWith('rec-') && !dry) rmSync(join(CACHE, f), { recursive: true, force: true })
-void renameSync
