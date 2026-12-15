@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "licenses": "node scripts/licenses.mjs",
-    "e2e": "node tests/e2e/smoke.mjs && node tests/e2e/planning.mjs && node tests/e2e/governance.mjs && node tests/e2e/reporting.mjs && node tests/e2e/import.mjs && node tests/e2e/appearance.mjs && node tests/e2e/file-sync.mjs && node tests/e2e/feedback.mjs && node tests/e2e/supplier.mjs"
+    "e2e": "node tests/e2e/smoke.mjs && node tests/e2e/planning.mjs && node tests/e2e/governance.mjs && node tests/e2e/reporting.mjs && node tests/e2e/import.mjs && node tests/e2e/appearance.mjs && node tests/e2e/file-sync.mjs && node tests/e2e/feedback.mjs && node tests/e2e/supplier.mjs",
+    "training": "npm run build:portable && vite-node training/deck.mjs && vite-node training/video.mjs && node training/script.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

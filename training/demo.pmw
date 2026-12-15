@@ -1,0 +1,1061 @@
+{
+  "fileType": "pm-web-workspace",
+  "schemaVersion": 8,
+  "id": "wmxoiqo91e850a0ef",
+  "revision": 0,
+  "calendar": {
+    "holidays": [
+      {
+        "date": "2026-01-01",
+        "name": "Nový rok, Den obnovy samostatného českého státu"
+      },
+      {
+        "date": "2026-04-03",
+        "name": "Velký pátek"
+      },
+      {
+        "date": "2026-04-06",
+        "name": "Velikonoční pondělí"
+      },
+      {
+        "date": "2026-05-01",
+        "name": "Svátek práce"
+      },
+      {
+        "date": "2026-05-08",
+        "name": "Den vítězství"
+      },
+      {
+        "date": "2026-07-05",
+        "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+      },
+      {
+        "date": "2026-07-06",
+        "name": "Den upálení mistra Jana Husa"
+      },
+      {
+        "date": "2026-09-28",
+        "name": "Den české státnosti"
+      },
+      {
+        "date": "2026-10-28",
+        "name": "Den vzniku samostatného československého státu"
+      },
+      {
+        "date": "2026-11-17",
+        "name": "Den boje za svobodu a demokracii"
+      },
+      {
+        "date": "2026-12-24",
+        "name": "Štědrý den"
+      },
+      {
+        "date": "2026-12-25",
+        "name": "1. svátek vánoční"
+      },
+      {
+        "date": "2026-12-26",
+        "name": "2. svátek vánoční"
+      },
+      {
+        "date": "2027-01-01",
+        "name": "Nový rok, Den obnovy samostatného českého státu"
+      },
+      {
+        "date": "2027-03-26",
+        "name": "Velký pátek"
+      },
+      {
+        "date": "2027-03-29",
+        "name": "Velikonoční pondělí"
+      },
+      {
+        "date": "2027-05-01",
+        "name": "Svátek práce"
+      },
+      {
+        "date": "2027-05-08",
+        "name": "Den vítězství"
+      },
+      {
+        "date": "2027-07-05",
+        "name": "Den slovanských věrozvěstů Cyrila a Metoděje"
+      },
+      {
+        "date": "2027-07-06",
+        "name": "Den upálení mistra Jana Husa"
+      },
+      {
+        "date": "2027-09-28",
+        "name": "Den české státnosti"
+      },
+      {
+        "date": "2027-10-28",
+        "name": "Den vzniku samostatného československého státu"
+      },
+      {
+        "date": "2027-11-17",
+        "name": "Den boje za svobodu a demokracii"
+      },
+      {
+        "date": "2027-12-24",
+        "name": "Štědrý den"
+      },
+      {
+        "date": "2027-12-25",
+        "name": "1. svátek vánoční"
+      },
+      {
+        "date": "2027-12-26",
+        "name": "2. svátek vánoční"
+      }
+    ],
+    "workingDays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "orangeTolerance": 0.1,
+    "redTolerance": 0.25
+  },
+  "absences": [
+    {
+      "id": "a1",
+      "person": "P. Horák",
+      "type": "Vacation",
+      "from": "2026-10-26",
+      "to": "2026-10-30"
+    },
+    {
+      "id": "a2",
+      "person": "J. Nováková",
+      "type": "Business trip",
+      "from": "2026-11-09",
+      "to": "2026-11-11",
+      "note": "Workshop u dodavatele"
+    }
+  ],
+  "reportSettings": {
+    "organization": "IT – řízení projektů",
+    "accentColor": "#d81e04",
+    "footer": ""
+  },
+  "projects": [
+    {
+      "id": "pmxoiqo8z7e2c6697",
+      "info": {
+        "projectId": "WMS-2026",
+        "projectName": "Modernizace skladu (WMS)",
+        "businessOwner": "Martin Dvořák",
+        "bpm": "Pavel Horák",
+        "itpm": "Jana Nováková",
+        "start": "2025-06-01",
+        "plannedFinish": "2028-01-29",
+        "budget": 45000000,
+        "currency": "CZK"
+      },
+      "lists": {
+        "phases": [
+          "INITIATION",
+          "PLANNING",
+          "REALIZATION",
+          "CLOSING"
+        ],
+        "projectAreas": [
+          "RFI",
+          "Tender",
+          "Implementation"
+        ],
+        "budgetCategories": [
+          "License",
+          "HW/SW",
+          "Services",
+          "Development",
+          "Implementation",
+          "Contingency",
+          "Other"
+        ],
+        "statuses": [
+          {
+            "name": "Not started",
+            "kind": "Not started"
+          },
+          {
+            "name": "In progress",
+            "kind": "In progress"
+          },
+          {
+            "name": "On hold",
+            "kind": "On hold"
+          },
+          {
+            "name": "Delayed",
+            "kind": "Delayed"
+          },
+          {
+            "name": "Cancelled",
+            "kind": "Cancelled"
+          },
+          {
+            "name": "Done",
+            "kind": "Done"
+          }
+        ],
+        "priorities": [
+          "Very High",
+          "High",
+          "Medium",
+          "Low",
+          "Very Low",
+          "On Hold"
+        ]
+      },
+      "tasks": [
+        {
+          "id": "s-RFI",
+          "no": 18,
+          "outlineLevel": 1,
+          "wbs": "1",
+          "name": "RFI",
+          "phase": "INITIATION",
+          "projectArea": "RFI",
+          "status": "In progress",
+          "owner": "",
+          "percentComplete": 1,
+          "schedulingMode": "auto",
+          "dependencies": [],
+          "milestone": false,
+          "priority": "Medium",
+          "mgmtExport": false,
+          "currentStart": "2025-08-29",
+          "currentFinish": "2025-10-31",
+          "duration": 46
+        },
+        {
+          "id": "t1",
+          "wbs": "1.1",
+          "projectArea": "RFI",
+          "externalId": "MSP-ID-65",
+          "name": "Preparation of RFI documents",
+          "phase": "INITIATION",
+          "status": "Done",
+          "owner": "T. Král",
+          "currentStart": "2025-08-29",
+          "currentFinish": "2025-10-03",
+          "baselineFinish": "2025-10-03",
+          "percentComplete": 1,
+          "milestone": false,
+          "priority": "Medium",
+          "mgmtExport": true,
+          "mgmtOrder": 1,
+          "no": 1,
+          "outlineLevel": 2,
+          "schedulingMode": "manual",
+          "dependencies": [],
+          "duration": 26
+        },
+        {
+          "id": "t2",
+          "wbs": "1.2",
+          "projectArea": "RFI",
+          "externalId": "MSP-ID-66",
+          "name": "RFI launch",
+          "phase": "INITIATION",
+          "status": "Done",
+          "owner": "T. Král",
+          "currentStart": "2025-10-03",
+          "currentFinish": "2025-10-10",
+          "baselineFinish": "2025-10-10",
+          "percentComplete": 1,
+          "milestone": false,
+          "priority": "Medium",
+          "mgmtExport": true,
+          "mgmtOrder": 2,
+          "no": 2,
+          "outlineLevel": 2,
+          "schedulingMode": "manual",
+          "dependencies": [
+            {
+              "predId": "t1",
+              "type": "FS",
+              "lag": 0
+            }
+          ],
+          "duration": 6
+        },
+        {
+          "id": "t3",
+          "wbs": "1.3",
+          "projectArea": "RFI",
+          "externalId": "MSP-ID-67",
+          "name": "RFI bids submission period",
+          "phase": "INITIATION",
+          "status": "Done",
+          "owner": "T. Král",
+          "currentStart": "2025-10-10",
+          "currentFinish": "2025-10-31",
+          "baselineFinish": "2025-10-31",
+          "percentComplete": 1,
+          "milestone": false,
+          "priority": "Medium",
+          "mgmtExport": true,
+          "mgmtOrder": 3,
+          "no": 3,
+          "outlineLevel": 2,
+          "schedulingMode": "manual",
+          "dependencies": [
+            {
+              "predId": "t2",
+              "type": "FS",
+              "lag": 0
+            }
+          ],
+          "duration": 16
+        },
+        {
+          "id": "s-Tender",
+          "no": 19,
+          "outlineLevel": 1,
+          "wbs": "2",
+          "name": "Tender",
+          "phase": "PLANNING",
+          "projectArea": "Tender",
+          "status": "In progress",
+          "owner": "",
+          "percentComplete": 0.715,
+          "schedulingMode": "auto",
+          "dependencies": [],
+          "milestone": false,
+          "priority": "Medium",
+          "mgmtExport": false,
+          "currentStart": "2025-11-01",
+          "currentFinish": "2026-12-14",
+          "duration": 282
+        },
+        {
+          "id": "t4",
+          "wbs": "2.1",
+          "projectArea": "Tender",
+          "externalId": "MSP-ID-70",
+          "name": "Preparation of RFP documents",
+          "phase": "PLANNING",
+          "status": "Done",
+          "owner": "T. Král",
+          "currentStart": "2025-11-01",
+          "currentFinish": "2026-01-12",
+          "baselineFinish": "2026-01-12",
+          "percentComplete": 1,
+          "milestone": false,
+          "priority": "Medium",
+          "mgmtExport": true,
+          "mgmtOrder": 4,
+          "no": 4,
+          "outlineLevel": 2,
+          "schedulingMode": "manual",
+          "dependencies": [
+            {
+              "predId": "t3",
+              "type": "FS",
+              "lag": 0
+            }
+          ],
+          "duration": 50
+        },
+        {
+          "id": "t5",
+          "wbs": "2.2",
+          "projectArea": "Tender",
+          "externalId": "MSP-ID-71",
+          "name": "Tender bids submission period 1st round",
+          "phase": "PLANNING",
+          "status": "Done",
+          "owner": "T. Král",
+          "currentStart": "2026-01-14",
+          "currentFinish": "2026-02-20",
+          "baselineFinish": "2026-02-20",
+          "percentComplete": 1,
+          "milestone": false,
+          "priority": "Medium",
+          "mgmtExport": true,
+          "mgmtOrder": 5,
+          "no": 5,
+          "outlineLevel": 2,
+          "schedulingMode": "manual",
+          "dependencies": [
+            {
+              "predId": "t4",
+              "type": "FS",
+              "lag": 0
+            }
+          ],
+          "duration": 28
+        },
+        {
+          "id": "t6",
+          "wbs": "2.3",
+          "projectArea": "Tender",
+          "externalId": "MSP-ID-72",
+          "name": "SteCo",
+          "phase": "PLANNING",
+          "status": "Done",
+          "owner": "M. Dvořák",
+          "currentStart": "2026-03-06",
+          "currentFinish": "2026-03-06",
+          "baselineFinish": "2026-03-06",
+          "percentComplete": 1,
+          "milestone": false,
+          "priority": "Medium",
+          "mgmtExport": true,
+          "mgmtOrder": 6,
+          "no": 6,
+          "outlineLevel": 2,
+          "schedulingMode": "manual",
+          "dependencies": [
+            {
+              "predId": "t5",
+              "type": "FS",
+              "lag": 0
+            }
+          ],
+          "duration": 1
+        },
+        {
+          "id": "t7",
+          "wbs": "2.4",
+          "projectArea": "Tender",
+          "externalId": "MSP-ID-71b",
+          "name": "Preparation of RFP documents (round 2)",
+          "phase": "PLANNING",
+          "status": "Done",
+          "owner": "T. Král",
+          "currentStart": "2026-03-07",
+          "currentFinish": "2026-06-19",
+          "baselineFinish": "2026-06-19",
+          "percentComplete": 1,
+          "milestone": false,
+          "priority": "Medium",
+          "mgmtExport": true,
+          "mgmtOrder": 7,
+          "no": 7,
+          "outlineLevel": 2,
+          "schedulingMode": "manual",
+          "dependencies": [
+            {
+              "predId": "t6",
+              "type": "FS",
+              "lag": 0
+            }
+          ],
+          "duration": 71
+        },
+        {
+          "id": "t8",
+          "wbs": "2.5",
+          "projectArea": "Tender",
+          "externalId": "MSP-ID-71c",
+          "name": "Tender bids submission period 2nd round",
+          "phase": "PLANNING",
+          "status": "Done",
+          "owner": "T. Král",
+          "currentStart": "2026-06-22",
+          "currentFinish": "2026-07-31",
+          "baselineFinish": "2026-08-07",
+          "percentComplete": 1,
+          "milestone": false,
+          "priority": "Medium",
+          "mgmtExport": true,
+          "mgmtOrder": 8,
+          "no": 8,
+          "outlineLevel": 2,
+          "schedulingMode": "manual",
+          "dependencies": [
+            {
+              "predId": "t7",
+              "type": "FS",
+              "lag": 0
+            }
+          ],
+          "duration": 29
+        },
+        {
+          "id": "t9",
+          "wbs": "2.6",
+          "projectArea": "Tender",
+          "externalId": "MSP-ID-72b",
+          "name": "Clarification rounds with suppliers",
+          "phase": "PLANNING",
+          "status": "Done",
+          "owner": "T. Král",
+          "currentStart": "2026-07-06",
+          "currentFinish": "2026-08-07",
+          "baselineFinish": "2026-08-07",
+          "percentComplete": 1,
+          "milestone": false,
+          "priority": "Medium",
+          "mgmtExport": true,
+          "mgmtOrder": 9,
+          "no": 9,
+          "outlineLevel": 2,
+          "schedulingMode": "manual",
+          "dependencies": [
+            {
+              "predId": "t8",
+              "type": "FS",
+              "lag": 0
+            }
+          ],
+          "duration": 24
+        },
+        {
+          "id": "t10",
+          "wbs": "2.7",
+          "projectArea": "Tender",
+          "externalId": "MSP-ID-73",
+          "name": "Tender bids evaluation",
+          "phase": "PLANNING",
+          "status": "In progress",
+          "owner": "P. Horák",
+          "currentStart": "2026-08-10",
+          "currentFinish": "2026-09-07",
+          "baselineFinish": "2026-09-07",
+          "percentComplete": 0.35,
+          "milestone": false,
+          "priority": "Very High",
+          "mgmtExport": true,
+          "mgmtOrder": 10,
+          "no": 10,
+          "outlineLevel": 2,
+          "schedulingMode": "manual",
+          "dependencies": [
+            {
+              "predId": "t9",
+              "type": "FS",
+              "lag": 0
+            }
+          ],
+          "duration": 21
+        },
+        {
+          "id": "t11",
+          "wbs": "2.8",
+          "projectArea": "Tender",
+          "externalId": "MSP-ID-74",
+          "name": "Decision",
+          "phase": "PLANNING",
+          "status": "Not started",
+          "owner": "M. Dvořák",
+          "currentStart": "2026-09-07",
+          "currentFinish": "2026-09-21",
+          "baselineFinish": "2026-09-21",
+          "percentComplete": 0,
+          "milestone": false,
+          "priority": "Medium",
+          "mgmtExport": true,
+          "mgmtOrder": 11,
+          "no": 11,
+          "outlineLevel": 2,
+          "schedulingMode": "manual",
+          "dependencies": [
+            {
+              "predId": "t10",
+              "type": "FS",
+              "lag": 0
+            }
+          ],
+          "duration": 11
+        },
+        {
+          "id": "t12",
+          "wbs": "2.9",
+          "projectArea": "Tender",
+          "externalId": "MSP-ID-75",
+          "name": "Contract negotiations + signing",
+          "phase": "PLANNING",
+          "status": "Not started",
+          "owner": "P. Horák",
+          "currentStart": "2026-09-21",
+          "currentFinish": "2026-12-14",
+          "baselineFinish": "2026-12-14",
+          "percentComplete": 0,
+          "milestone": false,
+          "priority": "Very High",
+          "mgmtExport": true,
+          "mgmtOrder": 12,
+          "no": 12,
+          "outlineLevel": 2,
+          "schedulingMode": "manual",
+          "dependencies": [
+            {
+              "predId": "t11",
+              "type": "FS",
+              "lag": 0
+            }
+          ],
+          "duration": 58
+        },
+        {
+          "id": "t13",
+          "wbs": "2.10",
+          "projectArea": "Tender",
+          "externalId": "MSP-ID-76",
+          "name": "Contract sign-off",
+          "phase": "PLANNING",
+          "status": "Not started",
+          "owner": "M. Dvořák",
+          "currentStart": "2026-12-14",
+          "currentFinish": "2026-12-14",
+          "baselineFinish": "2026-12-14",
+          "percentComplete": 0,
+          "milestone": true,
+          "priority": "Very High",
+          "mgmtExport": true,
+          "mgmtOrder": 13,
+          "no": 13,
+          "outlineLevel": 2,
+          "schedulingMode": "manual",
+          "dependencies": [
+            {
+              "predId": "t12",
+              "type": "FS",
+              "lag": 0
+            }
+          ],
+          "duration": 0
+        },
+        {
+          "id": "s-Implementation",
+          "no": 20,
+          "outlineLevel": 1,
+          "wbs": "3",
+          "name": "Implementation",
+          "phase": "REALIZATION",
+          "projectArea": "Implementation",
+          "status": "In progress",
+          "owner": "",
+          "percentComplete": 0,
+          "schedulingMode": "auto",
+          "dependencies": [],
+          "milestone": false,
+          "priority": "Medium",
+          "mgmtExport": false,
+          "currentStart": "2027-01-04",
+          "currentFinish": "2028-01-29",
+          "duration": 272
+        },
+        {
+          "id": "t14",
+          "wbs": "3.1",
+          "projectArea": "Implementation",
+          "externalId": "MSP-ID-92",
+          "name": "KoM (Kick-off Meeting)",
+          "phase": "REALIZATION",
+          "status": "Not started",
+          "owner": "J. Nováková",
+          "currentStart": "2027-01-04",
+          "currentFinish": "2027-01-04",
+          "baselineFinish": "2027-01-04",
+          "percentComplete": 0,
+          "milestone": true,
+          "priority": "Very High",
+          "mgmtExport": true,
+          "mgmtOrder": 14,
+          "no": 14,
+          "outlineLevel": 2,
+          "schedulingMode": "manual",
+          "dependencies": [
+            {
+              "predId": "t13",
+              "type": "FS",
+              "lag": 0
+            }
+          ],
+          "duration": 0
+        },
+        {
+          "id": "t15",
+          "wbs": "3.2",
+          "projectArea": "Implementation",
+          "externalId": "MSP-ID-92b",
+          "name": "Implementation rounds",
+          "phase": "REALIZATION",
+          "status": "Not started",
+          "owner": "J. Nováková",
+          "currentStart": "2027-01-04",
+          "currentFinish": "2027-10-31",
+          "baselineFinish": "2027-10-31",
+          "percentComplete": 0,
+          "milestone": false,
+          "priority": "Very High",
+          "mgmtExport": true,
+          "mgmtOrder": 15,
+          "no": 15,
+          "outlineLevel": 2,
+          "schedulingMode": "manual",
+          "dependencies": [
+            {
+              "predId": "t14",
+              "type": "FS",
+              "lag": 0
+            }
+          ],
+          "duration": 209
+        },
+        {
+          "id": "t16",
+          "wbs": "3.3",
+          "projectArea": "Implementation",
+          "externalId": "MSP-ID-94",
+          "name": "Testing and User Training",
+          "phase": "REALIZATION",
+          "status": "Not started",
+          "owner": "J. Nováková",
+          "currentStart": "2027-10-31",
+          "currentFinish": "2028-01-29",
+          "baselineFinish": "2028-01-29",
+          "percentComplete": 0,
+          "milestone": false,
+          "priority": "Very High",
+          "mgmtExport": true,
+          "mgmtOrder": 16,
+          "no": 16,
+          "outlineLevel": 2,
+          "schedulingMode": "manual",
+          "dependencies": [
+            {
+              "predId": "t15",
+              "type": "FS",
+              "lag": 0
+            }
+          ],
+          "duration": 63
+        },
+        {
+          "id": "t17",
+          "wbs": "3.4",
+          "projectArea": "Implementation",
+          "externalId": "MSP-ID-95",
+          "name": "GO LIVE",
+          "phase": "CLOSING",
+          "status": "Not started",
+          "owner": "J. Nováková",
+          "currentStart": "2028-01-29",
+          "currentFinish": "2028-01-29",
+          "baselineFinish": "2028-01-29",
+          "percentComplete": 0,
+          "milestone": true,
+          "priority": "Very High",
+          "mgmtExport": true,
+          "mgmtOrder": 17,
+          "no": 17,
+          "outlineLevel": 2,
+          "schedulingMode": "manual",
+          "dependencies": [
+            {
+              "predId": "t16",
+              "type": "FS",
+              "lag": 0
+            }
+          ],
+          "duration": 0
+        }
+      ],
+      "milestones": [
+        {
+          "id": "M01",
+          "linkedTaskId": "t1",
+          "name": "Kick-off / project start",
+          "plannedDate": "2026-07-10",
+          "paymentTriggerPct": 0.1,
+          "paymentStatus": "Paid"
+        },
+        {
+          "id": "M02",
+          "linkedTaskId": "t10",
+          "name": "Functional specification accepted",
+          "plannedDate": "2026-08-20",
+          "paymentTriggerPct": 0.3,
+          "paymentStatus": "Invoiced"
+        },
+        {
+          "id": "M03",
+          "linkedTaskId": "t13",
+          "name": "Delivery / configuration",
+          "plannedDate": "2026-10-20",
+          "paymentTriggerPct": 0.3,
+          "paymentStatus": "Not due"
+        },
+        {
+          "id": "M04",
+          "linkedTaskId": "t14",
+          "name": "Commissioning (KoM)",
+          "plannedDate": "2026-12-20",
+          "paymentTriggerPct": 0.2,
+          "paymentStatus": "Not due"
+        },
+        {
+          "id": "M05",
+          "linkedTaskId": "t17",
+          "name": "SAT acceptance / GO LIVE",
+          "plannedDate": "2027-04-05",
+          "paymentTriggerPct": 0.1,
+          "paymentStatus": "Not due"
+        }
+      ],
+      "budget": [
+        {
+          "id": "B001",
+          "category": "Services",
+          "supplier": "Vendor",
+          "description": "Kick-off / project start",
+          "linkedMilestoneId": "M01",
+          "planned": 100000,
+          "committed": 100000,
+          "actual": 100000,
+          "dueDate": "2026-07-10",
+          "paymentStatus": "Invoiced"
+        },
+        {
+          "id": "B002",
+          "category": "Services",
+          "supplier": "Vendor",
+          "description": "Requirements / analysis",
+          "planned": 50000,
+          "committed": 0,
+          "actual": 0,
+          "dueDate": "2026-07-31",
+          "paymentStatus": "Not due"
+        },
+        {
+          "id": "B003",
+          "category": "Services",
+          "supplier": "Vendor",
+          "description": "Functional specification",
+          "linkedMilestoneId": "M02",
+          "planned": 300000,
+          "committed": 300000,
+          "actual": 150000,
+          "dueDate": "2026-08-20",
+          "paymentStatus": "Not due"
+        },
+        {
+          "id": "B004",
+          "category": "HW/SW",
+          "supplier": "Supplier",
+          "description": "Procurement / HW-SW",
+          "planned": 150000,
+          "committed": 0,
+          "actual": 0,
+          "dueDate": "2026-08-31",
+          "paymentStatus": "Not due"
+        },
+        {
+          "id": "B005",
+          "category": "License",
+          "supplier": "Vendor",
+          "description": "Delivery / configuration",
+          "linkedMilestoneId": "M03",
+          "planned": 300000,
+          "committed": 300000,
+          "actual": 0,
+          "dueDate": "2026-10-20",
+          "paymentStatus": "Not due"
+        },
+        {
+          "id": "B006",
+          "category": "Services",
+          "supplier": "Vendor",
+          "description": "Testing / FAT",
+          "planned": 75000,
+          "committed": 0,
+          "actual": 0,
+          "dueDate": "2026-11-20",
+          "paymentStatus": "Not due"
+        },
+        {
+          "id": "B007",
+          "category": "Services",
+          "supplier": "Vendor",
+          "description": "Commissioning",
+          "linkedMilestoneId": "M04",
+          "planned": 200000,
+          "committed": 200000,
+          "actual": 0,
+          "dueDate": "2026-12-20",
+          "paymentStatus": "Not due"
+        },
+        {
+          "id": "B008",
+          "category": "Services",
+          "supplier": "Vendor",
+          "description": "Stabilization support",
+          "planned": 50000,
+          "committed": 0,
+          "actual": 0,
+          "dueDate": "2027-02-28",
+          "paymentStatus": "Not due"
+        },
+        {
+          "id": "B009",
+          "category": "Services",
+          "supplier": "Vendor",
+          "description": "SAT acceptance",
+          "linkedMilestoneId": "M05",
+          "planned": 100000,
+          "committed": 100000,
+          "actual": 0,
+          "dueDate": "2027-04-05",
+          "paymentStatus": "Not due"
+        },
+        {
+          "id": "B010",
+          "category": "Contingency",
+          "supplier": "",
+          "description": "Management reserve",
+          "planned": 0,
+          "committed": 0,
+          "actual": 0,
+          "dueDate": "2027-03-31",
+          "paymentStatus": "Not due",
+          "notes": "Doplň podle schválené rezervy"
+        }
+      ],
+      "risks": [
+        {
+          "id": "R-001",
+          "type": "Risk",
+          "title": "Nepotvrzený rozsah dodavatele",
+          "area": "Tender",
+          "linkedTaskId": "t10",
+          "description": "Dodavatel nepotvrdí požadovaný rozsah / předplatbu.",
+          "probability": "Medium",
+          "impact": "High",
+          "owner": "T. Král",
+          "mitigation": "Zapojit management a potvrdit scope na workshopu.",
+          "response": "Mitigate",
+          "contingency": "Druhé kolo vyjednávání s náhradním dodavatelem.",
+          "trigger": "Dodavatel do 30. 6. nepotvrdí scope písemně.",
+          "dueDate": "2026-06-30",
+          "status": "Open",
+          "lastUpdate": "2026-06-15",
+          "comment": "Vzorový záznam"
+        },
+        {
+          "id": "R-002",
+          "type": "Issue",
+          "title": "Zpožděné hodnocení nabídek",
+          "area": "Tender",
+          "linkedTaskId": "t10",
+          "description": "Hodnoticí komise nestihla termín, chybí 2 hodnotitelé.",
+          "probability": "High",
+          "impact": "Medium",
+          "owner": "P. Horák",
+          "mitigation": "",
+          "priority": "High",
+          "resolution": "Doplnit hodnotitele z IT architektury.",
+          "dueDate": "2026-10-30",
+          "status": "Open",
+          "lastUpdate": "2026-10-20"
+        },
+        {
+          "id": "R-003",
+          "type": "Assumption",
+          "title": "Dostupnost klíčových uživatelů",
+          "area": "Implementation",
+          "description": "Klíčoví uživatelé budou v testování k dispozici 50 % času.",
+          "probability": "Medium",
+          "impact": "High",
+          "owner": "J. Nováková",
+          "mitigation": "",
+          "validated": false,
+          "dueDate": "2027-03-31",
+          "status": "Open",
+          "lastUpdate": "2026-09-01"
+        },
+        {
+          "id": "R-004",
+          "type": "Dependency",
+          "title": "Upgrade SAP rozhraní",
+          "area": "Implementation",
+          "description": "Integrace WMS čeká na upgrade rozhraní SAP (projekt SAP S/4).",
+          "probability": "Medium",
+          "impact": "Critical",
+          "owner": "J. Nováková",
+          "mitigation": "Měsíční synchronizace s PM projektu SAP.",
+          "dueDate": "2027-06-30",
+          "status": "Open",
+          "lastUpdate": "2026-09-15"
+        },
+        {
+          "id": "R-005",
+          "type": "Decision",
+          "title": "Dvoukolový tendr",
+          "area": "Tender",
+          "description": "Tendr proběhne ve dvou kolech kvůli nejasnému rozsahu.",
+          "probability": "Low",
+          "impact": "Low",
+          "owner": "M. Dvořák",
+          "mitigation": "",
+          "decidedBy": "SteCo",
+          "decisionDate": "2026-03-06",
+          "rationale": "Nabídky z 1. kola nebyly srovnatelné.",
+          "status": "Closed",
+          "lastUpdate": "2026-03-06"
+        }
+      ],
+      "baselines": [],
+      "changes": [
+        {
+          "id": "CR-001",
+          "title": "Druhé kolo tendru",
+          "description": "Doplnit druhé kolo RFP po nesrovnatelných nabídkách.",
+          "type": "Time",
+          "status": "Implemented",
+          "requestedBy": "T. Král",
+          "raised": "2026-03-02",
+          "impactDays": 75,
+          "impactCost": 0,
+          "decidedBy": "SteCo",
+          "decisionDate": "2026-03-06",
+          "linkedTaskIds": [
+            "t7",
+            "t8"
+          ]
+        },
+        {
+          "id": "CR-002",
+          "title": "Rozšíření o modul Yard Management",
+          "description": "Business požaduje doplnit správu dvora do rozsahu implementace.",
+          "type": "Scope",
+          "status": "Open",
+          "requestedBy": "M. Dvořák",
+          "raised": "2026-10-12",
+          "impactDays": 20,
+          "impactCost": 1800000,
+          "linkedTaskIds": [
+            "t15"
+          ]
+        }
+      ],
+      "auditLog": [],
+      "statusReports": [],
+      "importLog": [],
+      "links": [
+        {
+          "id": "clarity",
+          "label": "Clarity",
+          "url": ""
+        },
+        {
+          "id": "sharepoint",
+          "label": "SharePoint",
+          "url": ""
+        }
+      ],
+      "views": [],
+      "createdAt": "2026-12-15T09:48:12.994Z",
+      "updatedAt": "2026-12-15T09:48:12.994Z"
+    }
+  ]
+}
